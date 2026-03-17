@@ -6,7 +6,7 @@ I created this because I couldn't quite achieve what I wanted on maxroll.gg or w
 
 There's two crates in here `poe_vis` and `poe_tree`, both with plenty of examples. see the `xyz/examples/*.rs` files.
 
-The tooling in here was really to give _me_ a playground for seeing what algorithmic approaches could be deployed to optimise/scrutinise paths for the (non ascendency) passive tree in POE2. 
+The tooling in here was really to give _me_ a playground for seeing what algorithmic approaches could be deployed to optimise/scrutinise paths for the (non ascendency) passive tree in POE2.
 
 **It is far from complete, and so on -- but I no longer have the bandwidth to work on this as I have too much freelance work atm.**
 
