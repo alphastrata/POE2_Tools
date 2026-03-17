@@ -9,6 +9,7 @@ members = ["crates/perfect_hash","crates/poe_tree", "crates/poe_vis"]
 
 [workspace.dependencies]
 poe_tree = { path = "crates/poe_tree" }
+perfect_hash = { path = "crates/perfect_hash" }
 blest-bfs-rs = { git = "https://codeberg.org/jer-gremlin/blest-bfs-rs", branch = "main" }
 
 anyhow = "1.0.95"

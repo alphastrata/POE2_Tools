@@ -61,11 +61,13 @@ blest-bfs-rs = { workspace = true }
 [dev-dependencies]
 reqwest = { workspace = true, features = ["blocking"] }
 criterion.workspace = true
+tokio = { version = "1", features = ["rt-multi-thread"] }
 
 [build-dependencies]
 serde.workspace = true
 serde_json.workspace = true
 regex.workspace = true
+perfect_hash = { workspace = true }
 
 
 [[bench]]
