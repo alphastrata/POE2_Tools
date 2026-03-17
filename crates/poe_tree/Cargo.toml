@@ -56,6 +56,7 @@ quick-xml = { workspace = true, features = ["serialize"] }
 bit-set.workspace = true
 smallvec.workspace = true
 ahash = { workspace = true, features = ["serde"] }
+blest-bfs-rs = { workspace = true }
 
 [dev-dependencies]
 reqwest = { workspace = true, features = ["blocking"] }

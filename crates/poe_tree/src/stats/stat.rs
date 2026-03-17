@@ -3641,7 +3641,7 @@ impl<'de> Deserialize<'de> for Stat {
     where D: Deserializer<'de>,
     {
         let key_value: HashMap<String, u16> = Deserialize::deserialize(deserializer)?;
-        if let Some((k, v)) = key_value.into_iter().next() {
+        for (k, v) in key_value.into_iter() {
             return Ok(match k.as_str() {
                 "accuracy_rating_+%" => Stat::AccuracyRating(PlusPercentage(v as f32)),
                 "accuracy_rating_+%_equal_to_%_attack_critical_strike_chance" => Stat::AccuracyRatingEqualToAttackCriticalStrikeChance(Other(v as f32)),
