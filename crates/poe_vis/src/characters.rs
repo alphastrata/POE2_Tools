@@ -11,7 +11,8 @@ use crate::{
     },
     resources::{ActiveCharacter, LastSaveLocation, PathRepairRequired, RootNode},
 };
-use bevy::{color::Color, prelude::*, utils::HashMap};
+use bevy::{color::Color, prelude::*};
+use std::collections::HashMap;
 use poe_tree::{character::Character, consts::get_char_starts_node_map, type_wrappings::NodeId};
 
 pub struct CharacterPlugin;

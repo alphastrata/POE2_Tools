@@ -14,10 +14,11 @@ use crate::{
     },
     PassiveTreeWrapper,
 };
-use bevy::{ecs::system::SystemParam, prelude::*, utils::HashMap};
+use bevy::{ecs::system::SystemParam, prelude::*};
+use std::collections::HashMap;
 use bevy_egui::{
     egui::{self, Align, Context, SidePanel, TextBuffer},
-    EguiClipboard, EguiContext, EguiContexts, EguiPlugin,
+    EguiContext, EguiContexts, EguiPlugin,
 };
 
 use poe_tree::{
@@ -72,7 +73,6 @@ struct EguiResources<'w> {
     character: Res<'w, ActiveCharacter>,
     togglers: ResMut<'w, UIOptimiserStatToggles>,
     optimiser: Res<'w, Optimiser>,
-    clipboard: ResMut<'w, EguiClipboard>,
     settings: Res<'w, CameraSettings>,
     tree: Res<'w, PassiveTreeWrapper>,
 }
@@ -99,7 +99,6 @@ fn egui_ui_system(
         character,
         togglers,
         optimiser,
-        clipboard,
         settings,
         tree,
     } = sys_params;
@@ -123,7 +122,6 @@ fn egui_ui_system(
         change_class_tx,
         clear_all_tx,
         clear_search_results_tx,
-        clipboard,
         draw_circle,
         move_camera_tx,
         override_path_tx,
@@ -144,7 +142,6 @@ fn rhs_menu(
     mut change_class_tx: EventWriter<OverrideCharacterClassReq>,
     mut clear_all_tx: EventWriter<ClearAllReqReq>,
     mut clear_search_results_tx: EventWriter<ClearSearchResults>,
-    mut clipboard: ResMut<EguiClipboard>,
     mut draw_circle: EventWriter<DrawCircleReq>,
     mut move_camera_tx: EventWriter<MoveCameraReq>,
     mut override_path_tx: EventWriter<OverrideCharacterNodesReq>,
@@ -289,7 +286,7 @@ fn rhs_menu(
         if ui.button("Copy path to clipboard").clicked() {
             let path: Vec<_> = active_nodes.iter().map(|nm| **nm).collect();
             let path_str = format!("{path:?}");
-            clipboard.set_text(&path_str);
+            ctx.copy_text(path_str);
         }
 
         ui.separator();

@@ -1,11 +1,10 @@
+use std::collections::HashSet;
+
 use bevy::prelude::Color;
 use bevy::{
     color::palettes::tailwind,
     prelude::{Visibility, *},
-    render::{mesh::ConvexPolygonMeshBuilder, render_graph::Edge},
-    text::CosmicBuffer,
     time::common_conditions::on_timer,
-    utils::hashbrown::HashSet,
 };
 use bevy_egui::egui::debug_text::print;
 use poe_tree::{

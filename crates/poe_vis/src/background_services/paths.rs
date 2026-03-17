@@ -1,5 +1,6 @@
 use std::{
     boxed::Box,
+    collections::HashSet,
     ops::ControlFlow,
     sync::{atomic::AtomicBool, atomic::Ordering, Arc, Mutex},
     time::Duration,
@@ -8,10 +9,7 @@ use std::{
 use bevy::{
     color::palettes::tailwind,
     prelude::{Color, Visibility, *},
-    render::{mesh::ConvexPolygonMeshBuilder, render_graph::Edge},
-    text::CosmicBuffer,
     time::common_conditions::on_timer,
-    utils::hashbrown::HashSet,
 };
 use poe_tree::{
     consts::{get_char_starts_node_map, CHAR_START_NODES, LEVEL_ONE_NODES},

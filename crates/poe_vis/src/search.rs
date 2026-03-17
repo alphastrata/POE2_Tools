@@ -1,6 +1,7 @@
 #![allow(dead_code, unused_imports, unused_assignments, unused_variables)]
 
 use std::{
+    collections::HashSet,
     sync::{Arc, Mutex},
     time::Duration,
 };
@@ -9,11 +10,9 @@ use bevy::{
     color::{self, palettes::tailwind},
     prelude::*,
     time::common_conditions::on_timer,
-    utils::HashSet,
 };
 use bevy_cosmic_edit::{
-    cosmic_text::{Attrs, BufferRef, Edit, Family, Metrics},
-    prelude::*,
+    Attrs, BufferRef, Edit, Family, Metrics,
     CosmicBackgroundColor, MaxLines, Placeholder,
 };
 use bevy_egui::{egui, EguiContexts};

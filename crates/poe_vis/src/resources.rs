@@ -1,10 +1,6 @@
-use std::{collections::VecDeque, path::PathBuf};
+use std::{collections::{HashMap, VecDeque}, path::PathBuf};
 
-use bevy::{
-    ecs::event::EventId,
-    prelude::*,
-    utils::{HashMap, HashSet},
-};
+use bevy::prelude::*;
 use bevy_cosmic_edit::CosmicTextChanged;
 use poe_tree::{character::Character, edges::Edge, type_wrappings::*};
 

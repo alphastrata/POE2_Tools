@@ -1,6 +1,5 @@
 use bevy::input::mouse::{MouseMotion, MouseScrollUnit, MouseWheel};
 use bevy::prelude::*;
-use bevy::render::camera::ScalingMode;
 use bevy::text::{TextFont, TextLayout};
 
 use crate::events::MoveCameraReq;
@@ -32,13 +31,11 @@ fn ui_unlocked(settings: Res<CameraSettings>) -> bool {
 
 fn move_camera_to_target_system(
     mut move_requests: EventReader<MoveCameraReq>,
-    mut camera_q: Query<&mut Transform, With<Camera2d>>,
-    mut ortho_q: Query<&mut OrthographicProjection, With<Camera2d>>,
+    mut camera_q: Query<(&mut Transform, &mut OrthographicProjection), With<Camera2d>>,
     settings: Res<CameraSettings>,
 ) {
     move_requests.read().for_each(|MoveCameraReq(target)| {
-        let mut transform = camera_q.single_mut();
-        let mut ortho = ortho_q.single_mut();
+        let (mut transform, mut ortho) = camera_q.single_mut();
         transform.translation.x = target.x;
         transform.translation.y = target.y;
         transform.translation.z = 0.0;
@@ -49,15 +46,12 @@ fn move_camera_to_target_system(
 // Updated camera setup system
 fn setup_camera(mut commands: Commands) {
     commands.spawn((
-        Camera2d,
-        OrthographicProjection {
+        Camera2d::default().with_orthographic_projection(OrthographicProjection {
             scale: 35.0,
             near: -1000.0,
             far: 1000.0,
-            viewport_origin: Vec2::new(0.5, 0.5),
-            scaling_mode: ScalingMode::WindowSize,
-            area: Rect::from_center_size(Vec2::ZERO, Vec2::new(1.0, 1.0)),
-        },
+            ..default()
+        }),
         Msaa::Sample8,
     ));
 }
@@ -134,7 +128,7 @@ fn spawn_debug_text(mut commands: Commands) {
 
 fn debug_camera_info(
     windows: Query<&Window>,
-    camera_query: Query<(&Camera, &GlobalTransform, &OrthographicProjection)>,
+    camera_query: Query<(&Camera, &GlobalTransform, &OrthographicProjection), With<Camera2d>>,
     mut text_query: Query<&mut Text, With<DebugTextMarker>>,
 ) {
     let window = windows.single();

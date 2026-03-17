@@ -1,4 +1,5 @@
-use bevy::{prelude::*, utils::hashbrown::HashMap};
+use bevy::prelude::*;
+use std::collections::HashMap;
 
 use crate::resources::UserConfig;
 

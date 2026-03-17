@@ -5,7 +5,7 @@ edition = "2024"
 
 [workspace]
 resolver = "2"
-members = ["crates/poe_tree", "crates/poe_vis"]
+members = ["crates/perfect_hash","crates/poe_tree", "crates/poe_vis"]
 
 [workspace.dependencies]
 poe_tree = { path = "crates/poe_tree" }

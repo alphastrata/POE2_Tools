@@ -1,7 +1,7 @@
 //!
 //! Most of the boilerplate to make a custom shader work lives here.
 //! You may notice this comes from github.com/alphastrata/shadplay well.. I like to reuse work :P
-use bevy::{prelude::*, reflect::TypePath, render::render_resource::*, sprite::Material2d};
+use bevy::{prelude::*, reflect::TypePath, render::render_resource::*};
 use std::path::PathBuf;
 
 use crate::mouse::MousePos;
@@ -16,7 +16,7 @@ pub struct YourShader2D {
     pub img: Handle<Image>,
 }
 
-impl Material2d for YourShader2D {
+impl Material for YourShader2D {
     fn fragment_shader() -> ShaderRef {
         "shaders/myshader_2d.wgsl".into()
     }

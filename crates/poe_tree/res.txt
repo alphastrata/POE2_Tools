@@ -1,0 +1,170 @@
+BFS shortest path       time:   [7.8800 ms 7.9541 ms 8.0361 ms]
+Found 20 outliers among 100 measurements (20.00%)
+  6 (6.00%) high mild
+  14 (14.00%) high severe
+
+Dijkstra shortest path  time:   [7.8828 ms 7.9091 ms 7.9404 ms]
+Found 11 outliers among 100 measurements (11.00%)
+  1 (1.00%) high mild
+  10 (10.00%) high severe
+
+BFS shortest path reversed
+                        time:   [6.8783 ms 6.9409 ms 7.0019 ms]
+
+Dijkstra shortest path reversed
+                        time:   [6.4258 ms 6.5016 ms 6.5907 ms]
+Found 1 outliers among 100 measurements (1.00%)
+  1 (1.00%) high severe
+
+     Running benches/str_vs_enum_match.rs (/home/jer/code/target/release/deps/str_vs_enum_match-dd7f293da67be1b7)
+Gnuplot not found, using plotters backend
+string match filter     time:   [192.02 µs 192.74 µs 193.51 µs]
+Found 5 outliers among 100 measurements (5.00%)
+  4 (4.00%) high mild
+  1 (1.00%) high severe
+
+type match filter       time:   [55.865 µs 56.183 µs 56.549 µs]
+Found 6 outliers among 100 measurements (6.00%)
+  6 (6.00%) high mild
+
+     Running benches/take_while.rs (/home/jer/code/target/release/deps/take_while-c1501786370618ef)
+Gnuplot not found, using plotters backend
+take_while_contains_MeleeDamage
+                        time:   [14.173 ms 14.372 ms 14.571 ms]
+
+par_take_while_contains_MeleeDamage
+                        time:   [31.536 ms 31.667 ms 31.808 ms]
+Found 4 outliers among 100 measurements (4.00%)
+  2 (2.00%) high mild
+  2 (2.00%) high severe
+
+par_take_while_many_selections
+                        time:   [32.096 ms 32.208 ms 32.325 ms]
+Found 2 outliers among 100 measurements (2.00%)
+  2 (2.00%) high mild
+
+take_while_many_selections
+                        time:   [15.009 ms 15.235 ms 15.466 ms]
+Found 2 outliers among 100 measurements (2.00%)
+  2 (2.00%) high mild
+
+     Running benches/walk_n_steps.rs (/home/jer/code/target/release/deps/walk_n_steps-8308a89d76c0d43d)
+Gnuplot not found, using plotters backend
+walk 15 steps for Mercenary starting 59915
+                        time:   [29.625 ms 29.966 ms 30.304 ms]
+
+walk 15 steps for Mercenary starting 59779
+                        time:   [30.481 ms 30.694 ms 30.891 ms]
+Found 23 outliers among 100 measurements (23.00%)
+  21 (21.00%) low severe
+  2 (2.00%) high mild
+
+walk 15 steps for Warrior starting 38646
+                        time:   [17.807 ms 17.990 ms 18.173 ms]
+
+walk 15 steps for Warrior starting 3936
+                        time:   [12.940 ms 13.047 ms 13.161 ms]
+Found 21 outliers among 100 measurements (21.00%)
+  1 (1.00%) high mild
+  20 (20.00%) high severe
+
+walk 15 steps for Unknown starting 50084
+                        time:   [19.188 ms 19.504 ms 19.868 ms]
+Found 3 outliers among 100 measurements (3.00%)
+  1 (1.00%) high mild
+  2 (2.00%) high severe
+
+walk 15 steps for Unknown starting 13855
+                        time:   [21.362 ms 21.708 ms 22.073 ms]
+Found 3 outliers among 100 measurements (3.00%)
+  3 (3.00%) high mild
+
+walk 15 steps for Monk starting 10364
+                        time:   [24.555 ms 24.761 ms 24.974 ms]
+Found 3 outliers among 100 measurements (3.00%)
+  3 (3.00%) high mild
+
+walk 15 steps for Monk starting 52980
+                        time:   [24.864 ms 25.422 ms 26.021 ms]
+Found 6 outliers among 100 measurements (6.00%)
+  6 (6.00%) high mild
+
+walk 15 steps for Sorcerer/Witch starting 4739
+                        time:   [30.997 ms 31.133 ms 31.321 ms]
+Found 5 outliers among 100 measurements (5.00%)
+  4 (4.00%) high mild
+  1 (1.00%) high severe
+
+walk 15 steps for Sorcerer/Witch starting 44871
+                        time:   [34.954 ms 35.423 ms 35.952 ms]
+Found 13 outliers among 100 measurements (13.00%)
+  13 (13.00%) high severe
+
+walk 15 steps for Ranger starting 56651
+                        time:   [25.296 ms 25.543 ms 25.825 ms]
+Found 16 outliers among 100 measurements (16.00%)
+  3 (3.00%) high mild
+  13 (13.00%) high severe
+
+walk 15 steps for Ranger starting 13828
+                        time:   [22.441 ms 22.512 ms 22.635 ms]
+Found 8 outliers among 100 measurements (8.00%)
+  5 (5.00%) high mild
+  3 (3.00%) high severe
+
+CSR walk 15 steps for Mercenary starting 59915
+                        time:   [9.2042 ms 9.2599 ms 9.3251 ms]
+Found 9 outliers among 100 measurements (9.00%)
+  1 (1.00%) high mild
+  8 (8.00%) high severe
+
+CSR walk 15 steps for Mercenary starting 59779
+                        time:   [9.4902 ms 9.6051 ms 9.7265 ms]
+Found 1 outliers among 100 measurements (1.00%)
+  1 (1.00%) high mild
+
+CSR walk 15 steps for Warrior starting 38646
+                        time:   [9.3652 ms 9.4570 ms 9.5515 ms]
+
+CSR walk 15 steps for Warrior starting 3936
+                        time:   [9.2934 ms 9.3878 ms 9.4856 ms]
+
+CSR walk 15 steps for Unknown starting 50084
+                        time:   [9.0929 ms 9.1248 ms 9.1620 ms]
+Found 6 outliers among 100 measurements (6.00%)
+  1 (1.00%) high mild
+  5 (5.00%) high severe
+
+CSR walk 15 steps for Unknown starting 13855
+                        time:   [9.3416 ms 9.4450 ms 9.5559 ms]
+Found 2 outliers among 100 measurements (2.00%)
+  2 (2.00%) high mild
+
+CSR walk 15 steps for Monk starting 10364
+                        time:   [9.2713 ms 9.2974 ms 9.3254 ms]
+Found 4 outliers among 100 measurements (4.00%)
+  3 (3.00%) high mild
+  1 (1.00%) high severe
+
+CSR walk 15 steps for Monk starting 52980
+                        time:   [9.2525 ms 9.3408 ms 9.4354 ms]
+Found 23 outliers among 100 measurements (23.00%)
+  23 (23.00%) high severe
+
+CSR walk 15 steps for Sorcerer/Witch starting 4739
+                        time:   [9.6024 ms 9.6899 ms 9.7813 ms]
+
+CSR walk 15 steps for Sorcerer/Witch starting 44871
+                        time:   [9.8231 ms 9.9206 ms 10.018 ms]
+
+CSR walk 15 steps for Ranger starting 56651
+                        time:   [9.3840 ms 9.4980 ms 9.6278 ms]
+Found 19 outliers among 100 measurements (19.00%)
+  2 (2.00%) high mild
+  17 (17.00%) high severe
+
+CSR walk 15 steps for Ranger starting 13828
+                        time:   [9.3389 ms 9.4361 ms 9.5457 ms]
+Found 13 outliers among 100 measurements (13.00%)
+  5 (5.00%) high mild
+  8 (8.00%) high severe
