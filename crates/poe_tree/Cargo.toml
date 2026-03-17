@@ -2,7 +2,7 @@
 [package]
 name = "poe_tree"
 version = "0.1.0"
-edition = "2021"
+edition = "2024"
 
 [[examples]]
 name = "stat_parse"
