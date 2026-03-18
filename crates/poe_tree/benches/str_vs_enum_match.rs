@@ -8,10 +8,13 @@ fn bench_string_match(c: &mut Criterion) {
     c.bench_function("string match filter", |b| {
         b.iter(|| {
             let potential: Vec<NodeId> = tree
-                .nodes
-                .iter()
-                .filter(|(_, pnode)| pnode.contains_stat_with_keyword(&tree, KEYWORD))
-                .map(|(nid, _)| *nid)
+                .iter_nodes()
+                .filter(|(_, pnode)| {
+                    tree.passive_skills.get(&pnode.skill_id as &str)
+                        .map(|skill| skill.stats().iter().any(|stat| stat.as_str().contains(KEYWORD)))
+                        .unwrap_or(false)
+                })
+                .map(|(nid, _)| nid)
                 .collect();
             black_box(potential.len())
         })
@@ -23,8 +26,7 @@ fn bench_type_match(c: &mut Criterion) {
     c.bench_function("type match filter", |b| {
         b.iter(|| {
             let potential: Vec<NodeId> = tree
-                .nodes
-                .iter()
+                .iter_nodes()
                 .map(|(nid, pnode)| (nid, pnode.as_passive_skill(&tree)))
                 .filter(|(_, passive)| {
                     passive.stats().iter().any(|s| {
@@ -42,7 +44,7 @@ fn bench_type_match(c: &mut Criterion) {
                         )
                     })
                 })
-                .map(|(nid, _)| *nid)
+                .map(|(nid, _)| nid)
                 .collect();
             black_box(potential.len())
         })

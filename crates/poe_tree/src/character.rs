@@ -76,8 +76,8 @@ impl Character {
     pub fn all_stats<'t>(&'t self, tree: &'t PassiveTree) -> impl Iterator<Item = &'t Stat> + '_ {
         self.activated_node_ids
             .iter()
-            .map(|nid| tree.node(*nid))
-            .map(|pnode| tree.passive_for_node(pnode))
+            .filter_map(move |nid| tree.get_node(*nid))
+            .map(|pnode| tree.passive_for_node(&pnode))
             .flat_map(|pnode| pnode.stats())
     }
 
@@ -87,8 +87,8 @@ impl Character {
     ) -> impl Iterator<Item = (NodeId, &'t [Stat])> + '_ {
         self.activated_node_ids
             .iter()
-            .map(|nid| tree.node(*nid))
-            .map(|pnode| (pnode.node_id, tree.passive_for_node(pnode)))
+            .filter_map(move |nid| tree.get_node(*nid))
+            .map(|pnode| (pnode.node_id, tree.passive_for_node(&pnode)))
             .map(|(nid, skill)| (nid, skill.stats()))
     }
 

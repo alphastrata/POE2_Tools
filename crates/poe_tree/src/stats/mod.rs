@@ -83,9 +83,8 @@ mod tests {
         tree.remove_hidden();
 
         let stats = tree
-            .nodes
-            .values()
-            .map(|pnode| pnode.as_passive_skill(&tree));
+            .iter_nodes()
+            .map(|(_, pnode)| pnode.as_passive_skill(&tree));
 
         let er_count: usize = stats
             .into_iter()
@@ -101,7 +100,7 @@ mod tests {
         // _ = pretty_env_logger::init();
         let mut tree = quick_tree();
         tree.remove_hidden();
-        let stats = tree.nodes.values().map(|p| p.as_passive_skill(&tree));
+        let stats = tree.iter_nodes().map(|(_, p)| p.as_passive_skill(&tree));
         let mut total = 0.0;
         let es_count = stats
             .flat_map(|ps| ps.stats())

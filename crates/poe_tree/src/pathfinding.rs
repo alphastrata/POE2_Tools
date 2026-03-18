@@ -1,5 +1,5 @@
 #![allow(unused_imports)]
-use super::{edges::Edge, stats::Stat, type_wrappings::NodeId, PassiveTree};
+use super::{edges::Edge, node_lookup, stats::Stat, type_wrappings::NodeId, PassiveTree};
 use ahash::{AHashMap, AHashSet, AHasher, RandomState};
 use bit_set::BitSet;
 use crossbeam_channel::RecvTimeoutError;
@@ -23,19 +23,17 @@ impl PassiveTree {
     }
     pub fn fuzzy_search_nodes(&self, query: &str) -> Vec<NodeId> {
         log::debug!("Performing search Nodes for query: {query}");
-        self.nodes
-            .iter()
-            .filter(|(_, node)| node.name.to_lowercase().contains(&query.to_lowercase()))
-            .map(|(id, _)| *id)
+        let query = query.to_lowercase();
+        self.iter_nodes()
+            .filter(|(_, node)| node.name.to_lowercase().contains(&query))
+            .map(|(id, _)| id)
             .collect()
     }
 
     pub fn fuzzy_search_nodes_and_skills(&self, query: &str) -> AHashSet<NodeId> {
         log::debug!("Performing search Nodes & Skills for query: {query}");
         let query = query.to_lowercase();
-
-        self.nodes
-            .iter()
+        self.iter_nodes()
             .filter(|(_, node)| {
                 node.name.to_lowercase().contains(&query)
                     || self
@@ -44,7 +42,7 @@ impl PassiveTree {
                         .iter()
                         .any(|stat| stat.name().contains(&query))
             })
-            .map(|(id, _)| *id)
+            .map(|(id, _)| id)
             .collect()
     }
 
@@ -71,17 +69,16 @@ impl PassiveTree {
     pub fn find_node_by_name_or_id(&self, identifier: &str) -> Result<NodeId, String> {
         // Try finding by NodeId first
         if let Ok(node_id) = identifier.parse::<NodeId>() {
-            if self.nodes.contains_key(&node_id) {
+            if self.get_node(node_id).is_some() {
                 return Ok(node_id);
             }
         }
 
         // Fuzzy match by name
         let matches: Vec<_> = self
-            .nodes
-            .iter()
+            .iter_nodes()
             .filter(|(_, node)| node.name.contains(identifier))
-            .map(|(id, _)| *id)
+            .map(|(id, _)| id)
             .collect();
 
         match matches.len() {
@@ -99,19 +96,22 @@ impl PassiveTree {
         let active_set: AHashSet<NodeId> = path.iter().cloned().collect();
 
         self.edges.iter().filter_map(move |edge| {
-            // Determine the neighboring node
             let (from, to) = edge.as_tuple();
 
-            if active_set.contains(&from) && !active_set.contains(&to) && !self.nodes[&to].active {
-                Some(to)
-            } else if active_set.contains(&to)
-                && !active_set.contains(&from)
-                && !self.nodes[&from].active
-            {
-                Some(from)
-            } else {
-                None
+            if active_set.contains(&from) && !active_set.contains(&to) {
+                if let Some(node) = self.get_node(to) {
+                    if !node.active {
+                        return Some(to);
+                    }
+                }
+            } else if active_set.contains(&to) && !active_set.contains(&from) {
+                if let Some(node) = self.get_node(from) {
+                    if !node.active {
+                        return Some(from);
+                    }
+                }
             }
+            None
         })
     }
     pub fn frontier_node_details_lazy<'a>(
@@ -119,8 +119,7 @@ impl PassiveTree {
         frontier_nodes: impl Iterator<Item = NodeId> + 'a,
     ) -> impl Iterator<Item = (NodeId, Vec<Stat>)> + 'a {
         frontier_nodes.filter_map(move |node_id| {
-            self.nodes
-                .get(&node_id)
+            self.get_node(node_id)
                 .map(|node| (node_id, node.as_passive_skill(self).stats().to_vec()))
         })
     }
@@ -286,15 +285,18 @@ impl PassiveTree {
 
     #[inline(always)]
     pub fn neighbors(&self, node: NodeId) -> impl Iterator<Item = NodeId> + '_ {
-        self.edges.iter().filter_map(move |edge| {
-            if edge.start == node {
-                Some(edge.end)
-            } else if edge.end == node {
-                Some(edge.start)
-            } else {
-                None
-            }
-        })
+        // Use CSR adjacency list for O(1) neighbor access
+        let key = node.to_le_bytes();
+        let perfect_idx = node_lookup::get_perfect_index(&key);
+        
+        if !node_lookup::VALID[perfect_idx] || node_lookup::PERFECT_TO_NODE[perfect_idx] != node {
+            // Node doesn't exist or was pruned
+            return [].iter().copied();
+        }
+        
+        let start = node_lookup::ADJ_OFFSETS[perfect_idx];
+        let end = node_lookup::ADJ_OFFSETS[perfect_idx + 1];
+        node_lookup::ADJ_NEIGHBORS[start..end].iter().copied()
     }
 
     #[deprecated = "Don't use this it's + 1-2000% WORSE than st."]
@@ -526,20 +528,10 @@ impl PassiveTree {
 }
 
 fn _fuzzy_search_nodes(data: &PassiveTree, query: &str) -> Vec<NodeId> {
-    let mut prev_node = 0;
-    data.nodes
-        .iter()
-        .map(|(nid, node)| {
-            log::debug!(
-                "Inspecting {nid}\t{:?} named:{} FROM {prev_node} ",
-                node.skill_id,
-                node.name
-            );
-            prev_node = *nid;
-            (nid, node)
-        })
-        .filter(|(_, node)| node.name.to_lowercase().contains(&query.to_lowercase()))
-        .map(|(id, _)| *id)
+    let query = query.to_lowercase();
+    data.iter_nodes()
+        .filter(|(_, node)| node.name.to_lowercase().contains(&query))
+        .map(|(id, _)| id)
         .collect()
 }
 
@@ -823,12 +815,13 @@ mod test {
         ser_res.into_iter().for_each(|potential| {
             let mut melee_dam_total = 0.0;
             potential.iter().for_each(|n| {
-                let pnode = tree.nodes.get(n).unwrap();
-                let pskill = tree.passive_for_node(pnode);
-                let stats = pskill.stats();
-                for s in stats {
-                    if let Stat::MeleeDamage(_) = s {
-                        melee_dam_total += s.value()
+                if let Some(pnode) = tree.get_node(*n) {
+                    let pskill = tree.passive_for_node(&pnode);
+                    let stats = pskill.stats();
+                    for s in stats {
+                        if let Stat::MeleeDamage(_) = s {
+                            melee_dam_total += s.value()
+                        }
                     }
                 }
             });

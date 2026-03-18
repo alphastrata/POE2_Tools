@@ -23,7 +23,7 @@ impl PassiveTree {
     {
         let mut map = AHashMap::new();
         path.iter()
-            .flat_map(|nid| tree.nodes.get(nid))
+            .filter_map(|&nid| tree.get_node(nid))
             .for_each(|pnode| {
                 let skill = pnode.as_passive_skill(tree);
                 skill.stats().iter().for_each(|s| {

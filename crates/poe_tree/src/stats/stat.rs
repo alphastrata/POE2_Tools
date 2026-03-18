@@ -1818,7 +1818,6 @@ impl Stat {
             _ => Stat::Unknown(k.to_string(), v as f32),
         }
     }
-
     pub fn as_str(&self) -> &str {
         match self {
             Stat::AccuracyRating(_) => "accuracy_rating_+%",
@@ -2726,7 +2725,6 @@ impl Stat {
             Stat::Unknown(s, _) => s.as_str(),
         }
     }
-
     pub fn value(&self) -> f32 {
         match self {
             Stat::AccuracyRating(v) => v.0,

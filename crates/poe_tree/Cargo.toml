@@ -5,15 +5,10 @@ version = "0.1.0"
 edition = "2024"
 
 [[examples]]
-name = "stat_parse"
-path = "examples/stat_parse.rs"
-
-
-[[examples]]
 name = "node_count"
 path = "examples/node_count.rs"
 
-[[example]]
+[[examples]]
 name = "lightning_dam"
 path = "examples/lightning_dam.rs"
 
@@ -22,20 +17,12 @@ name = "evasion"
 path = "examples/evasion.rs"
 
 [[examples]]
-name = "possible"
-path = "examples/possible_builds.rs"
-
-[[examples]]
-name = "all2chaos"
-path = "examples/all_starts_to_chaos_inoculation.rs"
-
-
-[[examples]]
-name = "highsearchterm"
-path = "examples/highsearchterm.rs"
-[[examples]]
 name = "simple_optimise"
 path = "examples/simple_optimise.rs"
+
+[[examples]]
+name = "paths_with_x"
+path = "examples/paths_with_x.rs"
 
 
 [dependencies]
@@ -62,12 +49,12 @@ blest-bfs-rs = { workspace = true }
 reqwest = { workspace = true, features = ["blocking"] }
 criterion.workspace = true
 tokio = { version = "1", features = ["rt-multi-thread"] }
+perfect_hash = { workspace = true }
 
 [build-dependencies]
 serde.workspace = true
 serde_json.workspace = true
 regex.workspace = true
-perfect_hash = { workspace = true }
 
 
 [[bench]]
@@ -88,4 +75,9 @@ harness = false
 [[bench]]
 name = "walk_n_steps"
 path = "benches/walk_n_steps.rs"
+harness = false
+
+[[bench]]
+name = "perfect_hash_bench"
+path = "benches/perfect_hash_bench.rs"
 harness = false

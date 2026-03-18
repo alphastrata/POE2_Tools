@@ -59,8 +59,8 @@ impl Hash for Edge {
 impl Edge {
     pub fn new(from: NodeId, to: NodeId, tree: &super::PassiveTree) -> Self {
         // Determine the closer node to 0,0
-        let from_node = &tree.nodes[&from];
-        let to_node = &tree.nodes[&to];
+        let from_node = tree.get_node(from).unwrap();
+        let to_node = tree.get_node(to).unwrap();
         let dist_from = from_node.distance_to_origin();
         let dist_to = to_node.distance_to_origin();
 

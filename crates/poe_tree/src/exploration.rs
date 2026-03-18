@@ -1,4 +1,5 @@
 use super::{type_wrappings::NodeId, PassiveTree};
+use crate::node_lookup;
 
 use ahash::AHashMap;
 use crossbeam_channel::RecvTimeoutError;
@@ -187,10 +188,10 @@ struct CSRGraph {
 impl CSRGraph {
     fn from_tree(tree: &PassiveTree) -> Self {
         let mut node_map = AHashMap::new();
-        let mut offsets = Vec::with_capacity(tree.nodes.len() + 1);
+        let mut offsets = Vec::with_capacity(node_lookup::NODE_COUNT + 1);
         let mut neighbors = Vec::new();
 
-        tree.nodes.keys().enumerate().for_each(|(index, &node)| {
+        tree.iter_nodes().enumerate().for_each(|(index, (node, _))| {
             node_map.insert(node, index);
             offsets.push(neighbors.len());
             let mut adj: Vec<NodeId> = tree.neighbors(node).collect();

@@ -25,15 +25,9 @@ impl PassiveTree {
         F: Fn(&Stat) -> bool,
     {
         let targets: AHashSet<_> = self
-            .nodes
-            .iter()
-            .filter_map(|(&nid, node)| {
-                if node.as_passive_skill(self).stats().iter().any(&predicate) {
-                    Some(nid)
-                } else {
-                    None
-                }
-            })
+            .iter_nodes()
+            .filter(|(_, node)| node.as_passive_skill(self).stats().iter().any(&predicate))
+            .map(|(nid, _)| nid)
             .collect();
         log::trace!("Num targets: {}", targets.len());
 
@@ -78,16 +72,11 @@ impl PassiveTree {
     where
         F: Fn(&Stat) -> bool + Sync,
     {
-        let targets: AHashSet<NodeId> =
-            self.nodes
-                .iter()
-                .fold(AHashSet::new(), |mut acc, (&nid, node)| {
-                    if node.as_passive_skill(self).stats().iter().any(&predicate) {
-                        // acc.push(nid);
-                        acc.insert(nid);
-                    }
-                    acc
-                });
+        let targets: AHashSet<NodeId> = self
+            .iter_nodes()
+            .filter(|(_, node)| node.as_passive_skill(self).stats().iter().any(&predicate))
+            .map(|(nid, _)| nid)
+            .collect();
 
         let valid_paths = self.par_explore(vec![start], depth, &targets);
 
@@ -161,8 +150,8 @@ impl PassiveTree {
             .filter_map(|path| {
                 let bonus: f32 = path
                     .iter()
-                    .map(|node_id| {
-                        let poe_node = self.nodes.get(node_id).unwrap();
+                    .filter_map(|&node_id| self.get_node(node_id))
+                    .map(|poe_node| {
                         let skill = poe_node.as_passive_skill(self);
                         skill.stats().iter().filter_map(&stat_selector).sum::<f32>()
                     })
@@ -196,13 +185,14 @@ impl PassiveTree {
             let mut total_bonus = 0.0;
 
             for n in &potential {
-                let pnode = self.nodes.get(n).unwrap();
-                let pskill = self.passive_for_node(pnode);
-                let stats = pskill.stats();
+                if let Some(pnode) = self.get_node(*n) {
+                    let pskill = self.passive_for_node(&pnode);
+                    let stats = pskill.stats();
 
-                for s in stats {
-                    if predicate(s) {
-                        total_bonus += s.value();
+                    for s in stats {
+                        if predicate(s) {
+                            total_bonus += s.value();
+                        }
                     }
                 }
             }

@@ -38,10 +38,13 @@ fn main() {
 
     // Build targets from nodes with the keyword.
     let potential_destinations: Vec<NodeId> = tree
-        .nodes
-        .iter()
-        .filter(|(_, pnode)| pnode.contains_stat_with_keyword(&tree, keyword))
-        .map(|(nid, _)| *nid)
+        .iter_nodes()
+        .filter(|(_, pnode)| {
+            tree.passive_skills.get(pnode.skill_id.as_ref())
+                .map(|skill| skill.stats().iter().any(|stat| stat.as_str().contains(keyword)))
+                .unwrap_or(false)
+        })
+        .map(|(nid, _)| nid)
         .collect();
     log::info!("Num nodes with keyword {}", potential_destinations.len());
 
@@ -58,7 +61,7 @@ fn main() {
             start_node_ids.iter().map(move |start| {
                 let path = a_tree.bfs_any(*start, &potential_destinations);
                 let sum: f32 = path.iter().fold(0.0, |acc, &node_id| {
-                    if let Some(poe_node) = a_tree.nodes.get(&node_id) {
+                    if let Some(poe_node) = a_tree.get_node(node_id) {
                         let skill = poe_node.as_passive_skill(&a_tree);
                         acc + skill
                             .stats()
@@ -92,8 +95,7 @@ fn main() {
 
     // NOTE: you can hovewever, be more articulate about what you 'want', by using the enum variants on Stat, which is much more performant than string matching.
     let potential_destinations: Vec<NodeId> = tree
-        .nodes
-        .iter()
+        .iter_nodes()
         .map(|(nid, pnode)| (nid, pnode.as_passive_skill(&tree)))
         .filter(|(_nid, passive)| {
             passive.stats().iter().any(|s| {
@@ -105,7 +107,7 @@ fn main() {
                 )
             })
         })
-        .map(|(nid, _)| *nid)
+        .map(|(nid, _)| nid)
         .collect();
 
     log::info!("Num matches {}", potential_destinations.len());
@@ -121,7 +123,7 @@ fn main() {
             start_node_ids.iter().map(move |start| {
                 let path = a_tree.bfs_any(*start, &potential_destinations);
                 let sum: f32 = path.iter().fold(0.0, |acc, &node_id| {
-                    if let Some(poe_node) = a_tree.nodes.get(&node_id) {
+                    if let Some(poe_node) = a_tree.get_node(node_id) {
                         let skill = poe_node.as_passive_skill(&a_tree);
                         acc + skill
                             .stats()

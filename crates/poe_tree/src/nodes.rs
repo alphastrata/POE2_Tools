@@ -18,11 +18,15 @@ pub struct PoeNode {
 }
 
 impl PoeNode {
-    pub fn contains_stat_with_keyword(&self, tree: &PassiveTree, keyword: &str) -> bool {
-        self.as_passive_skill(tree)
-            .stats()
-            .iter()
-            .any(|stat| stat.as_str().contains(keyword))
+    pub fn contains_stat_with_keyword(&self, tree: &PassiveTree) -> bool {
+        tree.passive_skills.get(&self.skill_id)
+            .map(|skill| skill.stats().iter().any(|stat| stat.as_str().contains("keyword")))
+            .unwrap_or(false)
+    }
+    pub fn contains_stat_with_keyword_named(&self, tree: &PassiveTree, keyword: &str) -> bool {
+        tree.passive_skills.get(&self.skill_id)
+            .map(|skill| skill.stats().iter().any(|stat| stat.as_str().contains(keyword)))
+            .unwrap_or(false)
     }
     pub fn contains_keyword(&self, keyword: &str) -> bool {
         self.skill_id.contains(keyword) || self.name.contains(keyword)
@@ -62,8 +66,4 @@ impl PoeNode {
         "maximum life",
         "life on kill",
     ];
-
-    pub fn as_passive_skill<'t>(&self, tree: &'t PassiveTree) -> &'t PassiveSkill {
-        tree.passive_for_node(self)
-    }
 }
